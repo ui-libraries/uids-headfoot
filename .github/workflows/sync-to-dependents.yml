@@ -8,12 +8,16 @@ on:
       - 'docs/_includes/**'
       - 'docs/_layouts/**'
       - 'sass/**'
+      - 'jekyll/**'
   workflow_dispatch:
 
 jobs:
   sync-files:
     runs-on: ubuntu-latest
     strategy:
+      # One repo failing (for example a token without access to it) shouldn't
+      # cancel the syncs to the others.
+      fail-fast: false
       matrix:
         include:
           - repo: wallace
@@ -26,6 +30,12 @@ jobs:
               - host-db
           - repo: omeka-uids-footer
             target-path: UidsFooter
+            sync-branches:
+              - main
+          # Jekyll sites also get the {% uids_footer %} plugin (jekyll/).
+          - repo: damani-phillips
+            target-path: _includes/uids
+            plugin-path: _plugins
             sync-branches:
               - main
 
@@ -50,13 +60,22 @@ jobs:
             git config user.email "github-actions[bot]@users.noreply.github.com"
             
             # Copy files
+            mkdir -p ${{ matrix.target-path }}
             cp ../source-repo/docs/_includes/uids-header.html ${{ matrix.target-path }}/
             cp ../source-repo/docs/_includes/uids-footer.html ${{ matrix.target-path }}/
             cp ../source-repo/docs/_includes/uids-headfoot.css ${{ matrix.target-path }}/
+            FILES="${{ matrix.target-path }}/uids-header.html ${{ matrix.target-path }}/uids-footer.html ${{ matrix.target-path }}/uids-headfoot.css"
+            # Jekyll sites only (matrix entries with plugin-path)
+            if [ -n "${{ matrix.plugin-path }}" ]; then
+              mkdir -p ${{ matrix.plugin-path }}
+              cp ../source-repo/jekyll/uids_footer.rb ${{ matrix.plugin-path }}/
+              FILES="$FILES ${{ matrix.plugin-path }}/uids_footer.rb"
+            fi
             
-            # Commit and push if there are changes
-            if ! git diff --quiet; then
-              git add ${{ matrix.target-path }}/uids-header.html ${{ matrix.target-path }}/uids-footer.html ${{ matrix.target-path }}/uids-headfoot.css
+            # Commit and push if there are changes (staged first, so files
+            # that are new to the repo count as changes too)
+            git add $FILES
+            if ! git diff --cached --quiet; then
               git commit -m "chore: sync header/footer from uids-headfoot" -m "Synced from uids-headfoot commit: ${{ github.sha }}"
               git push origin $branch
               echo "✓ Changes pushed to $branch"
