@@ -86,10 +86,6 @@ footer.footer-uids {
       padding: 0;
      
       a {
-        // WCAG 2.5.5 (AAA): targets at least 44x44px
-        display: inline-flex;
-        align-items: center;
-        min-height: 44px;
         @include font-size(2.7);
         font-weight: 700;
         font-family: $font-body;
@@ -113,10 +109,6 @@ footer.footer-uids {
       li {
 
         a {
-          // WCAG 2.5.5 (AAA): targets at least 44x44px
-          display: inline-flex;
-          align-items: center;
-          min-height: 44px;
           font-family: $font-body;
           color: var(--hawk-gold);
           text-decoration: none;
@@ -184,10 +176,6 @@ footer.footer-uids {
       li {
 
         a {
-          // WCAG 2.5.5 (AAA): targets at least 44x44px
-          display: inline-flex;
-          align-items: center;
-          min-height: 44px;
           font-family: $font-body;
           color: white;
           text-decoration: none;
