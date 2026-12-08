@@ -32,6 +32,12 @@ jobs:
             target-path: UidsFooter
             sync-branches:
               - main
+          # Data Hub: its pages load the header and the CSS straight from this
+          # folder (the footer is copied too but not used).
+          - repo: data-hub
+            target-path: app/static/uids
+            sync-branches:
+              - main
           # Jekyll sites also get the {% uids_footer %} plugin (jekyll/).
           - repo: damani-phillips
             target-path: _includes/uids
