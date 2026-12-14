@@ -49,6 +49,101 @@ jobs:
             plugin-path: _plugins
             sync-branches:
               - main
+          - repo: downtownpopunderground
+            target-path: _includes/uids
+            plugin-path: _plugins
+            sync-branches:
+              - main
+          - repo: escritoras
+            target-path: _includes/uids
+            plugin-path: _plugins
+            sync-branches:
+              - main
+          - repo: ilhop
+            target-path: _includes/uids
+            plugin-path: _plugins
+            sync-branches:
+              - main
+          - repo: latino-midwest
+            target-path: _includes/uids
+            plugin-path: _plugins
+            sync-branches:
+              - main
+          - repo: mars-deepwater-gulf
+            target-path: _includes/uids
+            plugin-path: _plugins
+            sync-branches:
+              - main
+          - repo: moviegoinghistories
+            target-path: _includes/uids
+            plugin-path: _plugins
+            sync-branches:
+              - main
+          - repo: remappings
+            target-path: _includes/uids
+            plugin-path: _plugins
+            sync-branches:
+              - main
+          - repo: roots
+            target-path: _includes/uids
+            plugin-path: _plugins
+            sync-branches:
+              - main
+          - repo: shuang-chen
+            target-path: _includes/uids
+            plugin-path: _plugins
+            sync-branches:
+              - main
+          - repo: sixties
+            target-path: _includes/uids
+            plugin-path: _plugins
+            sync-branches:
+              - main
+          - repo: thedividedcity
+            target-path: _includes/uids
+            plugin-path: _plugins
+            sync-branches:
+              - main
+          - repo: toam
+            target-path: _includes/uids
+            plugin-path: _plugins
+            sync-branches:
+              - main
+          - repo: orp
+            target-path: _includes/uids
+            plugin-path: _plugins
+            sync-branches:
+              - main
+          - repo: nine-pivots
+            target-path: _includes/uids
+            plugin-path: _plugins
+            sync-branches:
+              - main
+          - repo: hicrn
+            target-path: _includes/uids
+            plugin-path: _plugins
+            sync-branches:
+              - main
+          - repo: gibberishproject
+            target-path: _includes/uids
+            plugin-path: _plugins
+            sync-branches:
+              - main
+          - repo: roxanna-curto
+            target-path: _includes/uids
+            plugin-path: _plugins
+            sync-branches:
+              - main
+          - repo: coffeezone
+            target-path: _includes/uids
+            plugin-path: _plugins
+            sync-branches:
+              - main
+          - repo: reparationstimeline
+            target-path: _includes/uids
+            plugin-path: _plugins
+            sync-branches:
+              - main
 
     steps:
       # Short-lived token from the ui-libraries-uids-sync GitHub App, scoped
