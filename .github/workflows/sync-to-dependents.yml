@@ -144,6 +144,51 @@ jobs:
             plugin-path: _plugins
             sync-branches:
               - main
+          - repo: oakdalechoir
+            target-path: _includes/uids
+            plugin-path: _plugins
+            sync-branches:
+              - main
+          - repo: aag
+            target-path: _includes/uids
+            plugin-path: _plugins
+            sync-branches:
+              - main
+          - repo: bolores
+            target-path: _includes/uids
+            plugin-path: _plugins
+            sync-branches:
+              - main
+          - repo: healthstoryhub
+            target-path: _includes/uids
+            plugin-path: _plugins
+            sync-branches:
+              - main
+          - repo: litcity
+            target-path: _includes/uids
+            plugin-path: _plugins
+            sync-branches:
+              - main
+          - repo: medellin
+            target-path: _includes/uids
+            plugin-path: _plugins
+            sync-branches:
+              - main
+          - repo: bam
+            target-path: _includes/uids
+            plugin-path: _plugins
+            sync-branches:
+              - main
+          - repo: eurasianmss
+            target-path: _includes/uids
+            plugin-path: _plugins
+            sync-branches:
+              - main
+          - repo: geometriesofcreation
+            target-path: _includes/uids
+            plugin-path: _plugins
+            sync-branches:
+              - main
 
     steps:
       # Short-lived token from the ui-libraries-uids-sync GitHub App, scoped
